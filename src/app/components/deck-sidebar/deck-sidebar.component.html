@@ -1,0 +1,71 @@
+<aside class="deck-sidebar" [class.is-empty]="deckState.deckSize() === 0">
+  <div class="sidebar-header">
+    <h2>Your Deck</h2>
+    <div class="stats">
+      <span class="count">{{ deckState.deckSize() }} cards</span>
+      <span class="price">{{ deckState.totalCents() / 100 | currency:'USD' }}</span>
+    </div>
+    @if (deckState.deckSize() > 0) {
+      <button class="clear-btn" (click)="deckState.clearAll()">
+        Clear All
+      </button>
+    }
+  </div>
+
+  <div class="deck-content">
+    <!-- Commander Section -->
+    @if (deckState.commander(); as comm) {
+      <div class="section commander-section">
+        <div class="section-label">Commander</div>
+        <div class="card-item commander">
+          <img [src]="comm.card.image_uris?.art_crop" [alt]="comm.card.name">
+          <div class="card-info">
+            <span class="name">{{ comm.card.name }}</span>
+            <span class="price">{{ comm.manapoolPriceCents ? (comm.manapoolPriceCents / 100 | currency:'USD') : '—' }}</span>
+          </div>
+          <button class="remove-btn" (click)="deckState.setCommander(null)">×</button>
+        </div>
+      </div>
+    }
+
+    <!-- Main Deck Section -->
+    <div class="section main-deck-section">
+      <div class="section-label">Deck List</div>
+      @if (deckState.loreDeck().length === 0 && !deckState.commander()) {
+        <div class="empty-state">
+           No cards added yet.
+        </div>
+      }
+      
+      <div class="card-list">
+        @for (item of deckState.loreDeck(); track item.card.id) {
+          <div class="card-item">
+            <div class="card-info">
+              <span class="name">{{ item.card.name }}</span>
+              <span class="price text-muted">{{ item.manapoolPriceCents ? (item.manapoolPriceCents / 100 | currency:'USD') : '—' }}</span>
+            </div>
+            <div class="actions">
+              <button class="remove-btn" (click)="deckState.removeCard(item.card.id)">×</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (deckState.deckSize() > 0) {
+    <div class="sidebar-footer">
+      <button 
+        class="purchase-btn" 
+        (click)="onPurchaseClick()"
+        [disabled]="isPurchasing()"
+      >
+        @if (isPurchasing()) {
+          <span>Creating Order...</span>
+        } @else {
+          <span>Checkout on ManaPool</span>
+        }
+      </button>
+    </div>
+  }
+</aside>

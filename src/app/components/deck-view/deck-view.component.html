@@ -1,0 +1,93 @@
+<div class="deck-view-container">
+  <div class="view-header">
+    <div class="header-main">
+      <h2>Lore Results</h2>
+      <span class="count">{{ deckService.loreResults().length }} cards discovered</span>
+    </div>
+    <div class="header-actions" *ngIf="deckService.isPricingLoading()">
+      <span class="spinner">⟳</span> Updating prices...
+    </div>
+  </div>
+
+  @if (deckService.isSearching()) {
+    <div class="results-grid loading">
+      @for (item of skeletonItems; track $index) {
+        <div class="skeleton-card shimmer"></div>
+      }
+    </div>
+  } @else if (deckService.loreResults().length === 0) {
+    <div class="empty-results">
+      <div class="icon">🔍</div>
+      <h3>Start your discovery</h3>
+      <p>Search for a legendary character to find cards linked to their story, art, and legacy.</p>
+    </div>
+  } @else {
+    <div class="results-grid">
+      @for (item of deckService.loreResults(); track item.card.id) {
+        <div class="card-tile" [class.is-added]="deckService.isInDeck(item.card.id)">
+          <!-- Clickable Image for expansion -->
+          <div class="card-image-container" (click)="showLarge(item)">
+            <img 
+              [src]="getArt(item)" 
+              [alt]="item.card.name"
+              class="card-image"
+              loading="lazy"
+            >
+            <div class="image-overlay">
+              <span class="zoom-icon">🔍 View Large</span>
+            </div>
+            <div class="price-tag" *ngIf="item.manapoolPriceCents != null">
+              {{ item.manapoolPriceCents / 100 | currency:'USD' }}
+            </div>
+          </div>
+
+          <div class="card-meta">
+            <h4 class="card-name" [title]="item.card.name">{{ item.card.name }}</h4>
+            <div class="card-set">{{ item.card.set_name }}</div>
+            
+            <div class="lore-tags">
+              @for (tag of item.loreConnections; track tag) {
+                <span class="lore-tag" [class]="badgeClass(tag)">
+                  {{ badgeIcon(tag) }} {{ tag }}
+                </span>
+              }
+            </div>
+          </div>
+
+          <!-- Bottom Actions: Moved from overlay to avoid covering art -->
+          <div class="card-footer">
+            <button 
+              class="footer-btn commander-btn" 
+              (click)="setAsCommander(item); $event.stopPropagation()"
+              [class.active]="deckService.commander()?.card?.id === item.card.id"
+              title="Make Commander"
+            >
+              👑 <span class="btn-text">Commander</span>
+            </button>
+            <button 
+              class="footer-btn add-btn" 
+              (click)="toggleCard(item); $event.stopPropagation()"
+              [class.active]="deckService.isInDeck(item.card.id)"
+              [title]="deckService.isInDeck(item.card.id) ? 'Remove' : 'Add to Deck'"
+            >
+              {{ deckService.isInDeck(item.card.id) ? '✓ In Deck' : '+ Add' }}
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+<!-- Expanded Card Modal -->
+<div class="modal-overlay" *ngIf="expandedCard() as expanded" (click)="closeLarge()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="closeLarge()">✕</button>
+    <img [src]="getArt(expanded)" [alt]="expanded.card.name">
+    <div class="modal-info">
+      <h3>{{ expanded.card.name }}</h3>
+      <p class="type">{{ expanded.card.type_line }}</p>
+      <p class="flavor" *ngIf="expanded.card.flavor_text">{{ expanded.card.flavor_text }}</p>
+    </div>
+  </div>
+</div>

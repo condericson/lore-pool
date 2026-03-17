@@ -1,0 +1,27 @@
+{
+  "name": "mana-pool-server",
+  "version": "1.0.0",
+  "description": "Node.js backend for Lore-to-Commander app — proxies ManaPool API calls",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "jest": {
+    "transform": {},
+    "testEnvironment": "node"
+  },
+  "dependencies": {
+    "axios": "1.7.2",
+    "cors": "2.8.5",
+    "dotenv": "16.4.5",
+    "express": "4.19.2"
+  },
+  "devDependencies": {
+    "axios-mock-adapter": "2.1.0",
+    "jest": "30.3.0",
+    "supertest": "7.2.2"
+  }
+}

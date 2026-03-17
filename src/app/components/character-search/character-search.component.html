@@ -1,0 +1,28 @@
+<div class="search-container">
+  <div class="input-wrap">
+    <input 
+      type="text" 
+      placeholder="Search character..." 
+      [(ngModel)]="query" 
+      (ngModelChange)="onQueryChange($event)"
+      (focus)="results.set([])"
+    >
+    <button class="clear-search" *ngIf="query" (click)="query=''; results.set([]);">✕</button>
+  </div>
+
+  <div class="autocomplete-dropdown" *ngIf="results().length > 0">
+    @for (card of results(); track card.id) {
+      <div class="suggestion-item" (click)="onSelect(card)">
+        <img [src]="getArt(card)" [alt]="card.name" *ngIf="getArt(card)">
+        <div class="suggestion-info">
+          <div class="name">{{ card.name }}</div>
+          <div class="type">{{ card.type_line }}</div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="search-loader" *ngIf="isLoading()">
+    <div class="loading-bar"></div>
+  </div>
+</div>

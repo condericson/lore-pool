@@ -1,59 +1,85 @@
-# ManaPoolApp
+# LorePool — Discover Magic Through Lore
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.2.
+LorePool is a unique deck-building tool for Magic: The Gathering that searches for cards based on their narrative and thematic connection to a legendary character, rather than just their mechanics.
 
-## Development server
+## 📜 What is "Lore-Based Search"?
 
-To start a local development server, run:
+Traditional MTG search engines focus on keywords, power/toughness, or mana cost. LorePool is different. When you search for a character like **"Jace"**, our Lore Engine analyzes the story-driven connections between cards. This includes:
+- Cards Jace has appeared on or is mentioned in the flavor text.
+- Spells associated with his telepathic and illusionist abilities.
+- Characters and artifacts from the planes he has visited (Ravnica, Zendikar, Innistrad, etc.).
+- Thematic synergy that follows the character's narrative arc.
 
+The result is a deck that doesn't just play well—it tells a story.
+
+---
+
+## 🛠️ Prerequisites
+
+Before running LorePool, ensure you have the following installed:
+- **Node.js**: v18.x or higher
+- **npm**: v9.x or higher
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone & Install
 ```bash
-ng serve
+git clone https://github.com/condericson/lore-pool.git
+cd mana-pool-app
+npm install
+cd server
+npm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 2. Configure Environment
+Create a `.env` file in the `server/` directory and add your ManaPool credentials:
+```env
+PORT=3000
+MANAPOOL_EMAIL=your-email@example.com
+MANAPOOL_TOKEN=your-access-token
+```
+*Note: These credentials are required to fetch real-time pricing and create pending orders.*
 
-## Code scaffolding
+### 3. Run Locally
+Open two terminal windows:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+**Terminal 1 (Backend API):**
 ```bash
-ng generate component component-name
+cd server
+npm run dev
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+**Terminal 2 (Frontend App):**
 ```bash
-ng generate --help
+npm run start
+```
+The application will be available at `http://localhost:4200`.
+
+---
+
+## 📖 How to Use LorePool
+
+1.  **Start a Search**: Type a character name (e.g., "Jace") in the top search bar. 
+2.  **Explore Results**: Look through the cards narratively connected to Jace. Hover over art to see details or click the image to expand the view.
+3.  **Build Your Deck**: 
+    - Click **"Make Commander"** to set a card as your deck's leader.
+    - Click **"Add to Deck"** to include cards in your 99.
+4.  **View Pricing**: As you add cards, LorePool automatically fetches the lowest prices from **ManaPool** based on your quality (NM, LP) and finish (Foil, Non-Foil) preferences.
+5.  **Aggregated Checkout**: Once ready, click **"Checkout on ManaPool"** in the sidebar. You'll receive a summary of your consolidated pending order, ready for purchase!
+
+---
+
+## 🧪 Running Tests
+
+### Frontend (Karma/Jasmine)
+```bash
+npm test
 ```
 
-## Building
-
-To build the project run:
-
+### Backend (Jest)
 ```bash
-ng build
+cd server
+npm test
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

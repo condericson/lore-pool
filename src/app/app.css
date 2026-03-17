@@ -1,0 +1,128 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-main);
+  overflow: hidden;
+}
+
+/* --- Top Bar --- */
+.top-bar {
+  height: 80px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  gap: 2rem;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.logo-area {
+  min-width: 180px;
+}
+
+.logo {
+  font-family: var(--font-primary);
+  color: var(--gold-main);
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(201,168,76,0.2);
+}
+
+.search-area {
+  flex: 1;
+  max-width: 600px;
+}
+
+.preferences-area {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.pref-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pref-control label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.pref-control select {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border-color);
+  color: #fff;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.pref-control select:focus {
+  border-color: var(--gold-main);
+}
+
+/* --- App Body --- */
+.app-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden; /* Children will scroll */
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+  position: relative;
+}
+
+.error-banner {
+  background: rgba(255, 77, 77, 0.15);
+  border-bottom: 1px solid #ff4d4d;
+  color: #ff4d4d;
+  padding: 0.75rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.error-banner button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* --- Scrollbars --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-main);
+}

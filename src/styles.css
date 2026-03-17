@@ -1,1 +1,151 @@
-/* You can add global styles to this file, and also import other style files */
+/* ── Google Fonts ────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── Design Tokens ───────────────────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --color-bg: #070d15;
+  --color-surface: #0d1520;
+  --color-surface-raised: #131e2e;
+  --color-surface-overlay: #1a2640;
+
+  /* Brand */
+  --color-gold: #c9a84c;
+  --color-gold-bright: #e4c76b;
+  --color-purple: #7b2d8b;
+  --color-purple-bright: #9b4dab;
+
+  /* Semantic */
+  --color-success: #4ade80;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+
+  /* Text */
+  --color-text-primary: #e8e6e3;
+  --color-text-secondary: #a0aec0;
+  --color-text-muted: #5a6a80;
+
+  /* Borders */
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.15);
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Global Mappings Used in Components */
+  --gold-main: var(--color-gold);
+  --gold-light: var(--color-gold-bright);
+  --bg-main: var(--color-bg);
+  --bg-card: var(--color-surface);
+  --border-color: var(--color-border);
+  --text-muted: var(--color-text-secondary);
+  --accent-green: var(--color-success);
+  
+  /* Fonts */
+  --font-primary: 'Cinzel', serif;
+  --font-secondary: 'Inter', sans-serif;
+}
+
+/* ── Reset & Base ────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  /* Subtle arcane background texture */
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(123, 45, 139, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(201, 168, 76, 0.06) 0%, transparent 50%);
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* ── Angular Material overrides ─────────────────────────────────────────── */
+/* Autocomplete panel */
+.mat-mdc-autocomplete-panel {
+  background: var(--color-surface-overlay) !important;
+  border: 1px solid var(--color-border-strong) !important;
+  border-radius: var(--radius-md) !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6) !important;
+}
+
+.mat-mdc-option {
+  color: var(--color-text-primary) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.mat-mdc-option:hover,
+.mat-mdc-option.mat-mdc-option-active {
+  background: rgba(201, 168, 76, 0.1) !important;
+}
+
+/* Form field */
+.mat-mdc-text-field-wrapper {
+  background: var(--color-surface-raised) !important;
+}
+
+.mat-mdc-form-field-flex {
+  background: var(--color-surface-raised) !important;
+}
+
+.mdc-text-field--outlined .mdc-notched-outline__leading,
+.mdc-text-field--outlined .mdc-notched-outline__notch,
+.mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: var(--color-border-strong) !important;
+}
+
+.mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-notched-outline__leading,
+.mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-notched-outline__notch,
+.mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-notched-outline__trailing {
+  border-color: var(--color-gold) !important;
+}
+
+.mat-mdc-form-field-infix input {
+  color: var(--color-text-primary) !important;
+  caret-color: var(--color-gold) !important;
+}
+
+.mat-mdc-form-field-infix input::placeholder {
+  color: var(--color-text-muted) !important;
+}
+
+/* Progress spinner */
+.mat-mdc-progress-spinner circle {
+  stroke: var(--color-gold) !important;
+}
